@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e7c86">
+  <title>Team Randomizer - Pembagi Kelompok dan Jadwal Piket Acak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4.5"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="8.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8.5" cy="15.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/></g></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 10-10"/><path d="m13 4 .9 2.1L16 7l-2.1.9L13 10l-.9-2.1L10 7l2.1-.9zM19 12l.6 1.4L21 14l-1.4.6L19 16l-.6-1.4L17 14l1.4-.6z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></g></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></g></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></symbol>
+  <symbol id="i-arrows-apart" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></symbol>
+  <symbol id="i-arrows-together" viewBox="0 0 24 24"><path d="M3 7l5 5-5 5M21 7l-5 5 5 5M8 12h8"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></symbol>
+  <symbol id="i-fullscreen-exit" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><svg class="icon"><use href="#i-dice"/></svg></span>
+      <div class="brand-text">
+        <h1>Team Randomizer</h1>
+        <p>Bagi kelompok dan jadwal piket secara adil, dalam sekali klik</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn outlined" id="btn-sound" aria-pressed="true" aria-label="Suara hidup" title="Suara hidup">
+        <svg class="icon"><use href="#i-volume"/></svg>
+      </button>
+      <button type="button" class="btn btn-outline" id="btn-present" disabled>
+        <svg class="icon"><use href="#i-monitor"/></svg><span>Mode Presentasi</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace" data-tab="atur">
+    <aside class="panel panel-setup" id="panel-setup" aria-label="Pengaturan pembagian">
+      <fieldset class="reset setup-scroll" id="controls">
+      <div class="setup-inner">
+
+        <section class="acc is-open" id="acc-peserta">
+          <h2 class="acc-head">
+            <button type="button" class="acc-toggle" aria-expanded="true" aria-controls="body-peserta">
+              <span class="acc-num">1</span>
+              <span class="acc-title">Peserta</span>
+              <span class="acc-sum" id="sum-peserta" hidden></span>
+              <svg class="icon chev"><use href="#i-chevron-down"/></svg>
+            </button>
+          </h2>
+          <div class="acc-body" id="body-peserta">
+            <label class="sr-only" for="names-input">Daftar peserta</label>
+            <textarea id="names-input" class="names-input" spellcheck="false" placeholder="Tempel daftar nama di sini, satu nama per baris"></textarea>
+            <p class="hint">
+              <svg class="icon"><use href="#i-info"/></svg>
+              <span>Tambahkan penanda: <b>Budi [L]</b>, <b>Siti [P]</b>, atau <b>Andi *Ketua*</b></span>
+            </p>
+
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="file-input" accept=".txt,.csv,text/plain,text/csv" hidden>
+              <button type="button" class="dropzone-btn" id="btn-import">
+                <span class="dz-icon"><svg class="icon"><use href="#i-upload"/></svg></span>
+                <strong>Impor dari File (.txt / .csv)</strong>
+                <span>atau seret file ke sini</span>
+              </button>
+            </div>
+            <p class="field-error" id="import-error" role="alert" hidden></p>
+            <div class="file-chip" id="file-chip" hidden></div>
+
+            <div class="clean-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-clean" disabled>
+                <svg class="icon"><use href="#i-wand"/></svg>Rapikan Daftar
+              </button>
+              <span class="count-pill" id="count-pill">0 peserta</span>
+            </div>
+
+            <div class="report" id="report" hidden></div>
+            <p class="dup-note" id="dup-note" role="status" hidden></p>
+            <div class="chips-box" id="chips-box"></div>
+          </div>
+        </section>
+
+        <section class="acc" id="acc-pengaturan">
+          <h2 class="acc-head">
+            <button type="button" class="acc-toggle" aria-expanded="false" aria-controls="body-pengaturan">
+              <span class="acc-num">2</span>
+              <span class="acc-title">Pengaturan Kelompok</span>
+              <span class="acc-sum" id="sum-pengaturan"></span>
+              <svg class="icon chev"><use href="#i-chevron-down"/></svg>
+            </button>
+          </h2>
+          <div class="acc-body" id="body-pengaturan" hidden>
+            <div class="block">
+              <p class="label" id="lbl-mode">Mode</p>
+              <div class="seg" role="group" aria-labelledby="lbl-mode">
+                <button type="button" data-mode="grup" aria-pressed="true">Bagi Kelompok</button>
+                <button type="button" data-mode="piket" aria-pressed="false">Jadwal Piket</button>
+              </div>
+            </div>
+
+            <div class="block">
+              <p class="label" id="lbl-by">Cara membagi</p>
+              <div class="seg" role="group" aria-labelledby="lbl-by">
+                <button type="button" data-by="count" aria-pressed="true">Jumlah kelompok</button>
+                <button type="button" data-by="size" aria-pressed="false">Anggota per kelompok</button>
+              </div>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-step="-1" aria-label="Kurangi"><svg class="icon"><use href="#i-minus"/></svg></button>
+                <input id="step-input" type="text" inputmode="numeric" value="4" aria-label="Jumlah kelompok">
+                <button type="button" class="step-btn" data-step="1" aria-label="Tambah"><svg class="icon"><use href="#i-plus"/></svg></button>
+              </div>
+              <p class="split-preview" id="split-preview"></p>
+              <p class="field-error" id="split-error" role="alert" hidden></p>
+            </div>
+
+            <fieldset class="block themes">
+              <legend class="label">Tema nama kelompok</legend>
+              <div class="theme-grid">
+                <label class="theme"><input type="radio" name="theme" value="angka" checked><span><strong>Angka</strong><small>Kelompok 1, 2, 3</small></span></label>
+                <label class="theme"><input type="radio" name="theme" value="warna"><span><strong>Warna</strong><small>Tim Merah, Biru, Hijau</small></span></label>
+                <label class="theme"><input type="radio" name="theme" value="hewan"><span><strong>Hewan</strong><small>Elang, Harimau, Lumba-lumba</small></span></label>
+                <label class="theme"><input type="radio" name="theme" value="planet"><span><strong>Planet</strong><small>Merkurius, Venus, Mars</small></span></label>
+                <label class="theme"><input type="radio" name="theme" value="hari"><span><strong>Hari</strong><small>Senin sampai Jumat, untuk jadwal piket</small></span></label>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="acc" id="acc-aturan">
+          <h2 class="acc-head">
+            <button type="button" class="acc-toggle" aria-expanded="false" aria-controls="body-aturan">
+              <span class="acc-num">3</span>
+              <span class="acc-title">Aturan Pengacakan</span>
+              <span class="acc-sum" id="sum-aturan"></span>
+              <svg class="icon chev"><use href="#i-chevron-down"/></svg>
+            </button>
+          </h2>
+          <div class="acc-body" id="body-aturan" hidden>
+            <div class="switches">
+              <label class="switch-row">
+                <span class="switch-text"><strong>Tunjuk ketua otomatis</strong><small>Satu orang acak per kelompok mendapat mahkota</small></span>
+                <input type="checkbox" role="switch" id="opt-leader">
+              </label>
+              <label class="switch-row">
+                <span class="switch-text"><strong>Seimbangkan L dan P di setiap kelompok</strong><small>Jumlah laki-laki dan perempuan dibagi merata</small></span>
+                <input type="checkbox" role="switch" id="opt-balance">
+              </label>
+              <label class="switch-row">
+                <span class="switch-text"><strong>Setiap kelompok wajib punya 1 ketua</strong><small>Peserta bertanda *Ketua* disebar, satu per kelompok</small></span>
+                <input type="checkbox" role="switch" id="opt-require">
+              </label>
+            </div>
+
+            <div class="rule-card is-apart">
+              <div class="rule-head">
+                <span class="rule-ico"><svg class="icon"><use href="#i-arrows-apart"/></svg></span>
+                <div><h3>Pisahkan Mereka</h3><p>Nama-nama ini tidak akan masuk kelompok yang sama</p></div>
+              </div>
+              <div class="picker" id="picker-apart"></div>
+              <button type="button" class="btn btn-coral btn-sm" id="add-apart" disabled><svg class="icon"><use href="#i-plus"/></svg>Tambah Aturan</button>
+            </div>
+
+            <div class="rule-card is-together">
+              <div class="rule-head">
+                <span class="rule-ico"><svg class="icon"><use href="#i-arrows-together"/></svg></span>
+                <div><h3>Satukan Mereka</h3><p>Nama-nama ini selalu masuk kelompok yang sama</p></div>
+              </div>
+              <div class="picker" id="picker-together"></div>
+              <button type="button" class="btn btn-teal btn-sm" id="add-together" disabled><svg class="icon"><use href="#i-plus"/></svg>Tambah Aturan</button>
+            </div>
+
+            <div class="rules-wrap" id="rules-wrap" hidden>
+              <h3 class="label">Aturan aktif</h3>
+              <ul class="rules-list" id="rules-list"></ul>
+            </div>
+            <div id="rule-warnings"></div>
+          </div>
+        </section>
+
+      </div>
+      </fieldset>
+
+      <div class="setup-foot">
+        <button type="button" class="btn-shuffle" id="btn-shuffle" disabled>
+          <svg class="icon"><use href="#i-dice"/></svg><span>Acak Sekarang</span>
+        </button>
+        <p class="shuffle-hint" id="shuffle-hint">Tambahkan minimal 2 peserta untuk mulai</p>
+      </div>
+    </aside>
+
+    <section class="panel panel-board" id="panel-board" aria-label="Hasil pembagian">
+      <div class="board-toolbar">
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-tool" id="btn-reshuffle" disabled><svg class="icon"><use href="#i-refresh"/></svg>Acak Ulang</button>
+          <button type="button" class="btn btn-tool" id="btn-copy" disabled><svg class="icon"><use href="#i-copy"/></svg>Salin Hasil</button>
+          <button type="button" class="btn btn-tool" id="btn-download" aria-haspopup="menu" aria-expanded="false" disabled><svg class="icon"><use href="#i-download"/></svg>Unduh</button>
+        </div>
+        <span class="count-pill" id="board-badge">0 kelompok • 0 peserta</span>
+      </div>
+      <div class="board-body" id="board-body"></div>
+      <div class="present-controls">
+        <button type="button" class="btn btn-present" id="btn-present-shuffle"><svg class="icon"><use href="#i-refresh"/></svg>Acak Ulang</button>
+        <button type="button" class="btn btn-present" id="btn-present-exit"><svg class="icon"><use href="#i-fullscreen-exit"/></svg>Keluar</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Tampilan">
+    <button type="button" data-tab="atur" aria-selected="true"><svg class="icon"><use href="#i-sliders"/></svg>Atur</button>
+    <button type="button" data-tab="hasil" aria-selected="false"><svg class="icon"><use href="#i-users"/></svg>Hasil</button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" id="sr-status" aria-live="polite"></p>
+
+<script src="script.js"></script>
+</body>
+</html>
