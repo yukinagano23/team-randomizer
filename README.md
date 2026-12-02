@@ -353,7 +353,7 @@ team-randomizer/
 ├── style.css       # Seluruh gaya, tema warna, animasi, dan tampilan responsif
 ├── script.js       # Logika aplikasi: parsing, aturan, pengacakan, edit hasil, ekspor
 ├── README.md       # Dokumentasi ini
-└── screenshots/    # (tambahkan sendiri) gambar tangkapan layar untuk README
+
 ```
 
 ---
