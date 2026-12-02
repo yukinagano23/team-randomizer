@@ -8,47 +8,46 @@ Aplikasi dibuat dengan **HTML, CSS, dan JavaScript murni** tanpa framework dan t
 
 ## Tampilan Aplikasi
 
-> Tambahkan tangkapan layar aplikasimu di bagian ini. Simpan gambar di folder `screenshots/`, lalu ganti nama file di bawah sesuai gambarmu. Hapus baris petunjuk (yang diawali tanda `>`) setelah gambar terpasang.
-
 ### Halaman Utama
-> Tempat screenshot: tampilan awal saat belum ada peserta (panel pengaturan di kiri, area hasil di kanan).
 
-![Tampilan utama](screenshots/01-tampilan-utama.png)
+<img width="1366" height="644" alt="gambar" src="https://github.com/user-attachments/assets/eaa9ee36-90d6-4561-adb6-b43946d9be43" />
 
 ### Mengisi Daftar Peserta
-> Tempat screenshot: kolom peserta berisi beberapa nama, chip peserta, dan penanda [L], [P], atau *Ketua*.
-
-![Daftar peserta](screenshots/02-daftar-peserta.png)
+<img width="349" height="287" alt="gambar" src="https://github.com/user-attachments/assets/47e3624a-5623-4732-b1f9-dfa27e6b79c4" />
 
 ### Siap Diacak
-> Tempat screenshot: pratinjau kelompok dengan tulisan "Siap diacak" dan tombol Acak Sekarang.
-
-![Siap diacak](screenshots/03-siap-diacak.png)
+<img width="1366" height="592" alt="gambar" src="https://github.com/user-attachments/assets/6da4fb75-1e7e-4f83-be35-92a7da202041" />
 
 ### Hasil Pembagian Kelompok
-> Tempat screenshot: kartu-kartu kelompok berwarna beserta ketua (ikon mahkota) dan komposisi L/P.
-
-![Hasil pembagian](screenshots/04-hasil-kelompok.png)
+<img width="989" height="588" alt="gambar" src="https://github.com/user-attachments/assets/c5f3bdb6-0387-4a4e-a059-03522632b44a" />
 
 ### Aturan Pisahkan dan Satukan
-> Tempat screenshot: bagian "Aturan Pengacakan" dengan beberapa aturan aktif.
-
-![Aturan pengacakan](screenshots/05-aturan.png)
+<p align="center">
+  <img height="250" alt="gambar" src="https://github.com/user-attachments/assets/25eb4542-2c63-497e-b24d-d73547e718a9" />
+  <img height="250" alt="gambar" src="https://github.com/user-attachments/assets/0b0fae59-6c6d-4a75-83a0-7287b044d432" />
+  <img height="250" alt="gambar" src="https://github.com/user-attachments/assets/71378122-3777-4eb2-80db-223eebd4e6c7" />
+</p>
+<p align="center">
+  <img width="319" alt="gambar" src="https://github.com/user-attachments/assets/fe000826-5b37-4a84-8a79-925d82fc4085" />
+</p>
 
 ### Jadwal Piket
-> Tempat screenshot: hasil pengacakan dalam mode Jadwal Piket (Senin sampai Jumat).
-
-![Jadwal piket](screenshots/06-jadwal-piket.png)
+<p align="center">
+  <img height="240" alt="gambar" src="https://github.com/user-attachments/assets/8f98abf4-186d-42a8-adce-15b27c08670f" />
+  <img height="280" alt="gambar" src="https://github.com/user-attachments/assets/2b488be9-3e08-4f4b-93d1-bcdc5a61762d" />
+</p>
+<p align="center">
+  <img width="974" height="580" alt="gambar" src="https://github.com/user-attachments/assets/6e9f9b07-60ca-43f4-918b-85a5751cbfb0" />
+</p>
 
 ### Mode Presentasi
-> Tempat screenshot: tampilan layar penuh saat Mode Presentasi aktif.
-
-![Mode presentasi](screenshots/07-mode-presentasi.png)
+<img width="1366" height="768" alt="gambar" src="https://github.com/user-attachments/assets/05c5bdbc-ceee-4d1e-8fd2-e43963c7e8b2" />
 
 ### Tampilan di Ponsel
-> Tempat screenshot: tampilan layar sempit dengan tab "Atur" dan "Hasil" di bagian bawah.
-
-![Tampilan ponsel](screenshots/08-tampilan-ponsel.png)
+<p align="center">
+  <img height="600" alt="gambar" src="https://github.com/user-attachments/assets/54ef0024-6fbf-4ed6-a738-b7a979a7ec59" />
+  <img height="600" alt="gambar" src="https://github.com/user-attachments/assets/55fdf6e5-1838-432b-927d-9fcab3fecf12" />
+</p>
 
 ---
 
